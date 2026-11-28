@@ -7,7 +7,7 @@ type FormStatus = "idle" | "loading" | "success" | "error";
 
 export type ContactFormVariant = "booking" | "footer" | "reel" | "calculator";
 
-export const API_URL = process.env.NEXT_PUBLIC_CONTACT_API_URL ?? "/api/contact-inquiries";
+export const API_URL = process.env.NEXT_PUBLIC_CONTACT_API_URL ?? "https://admin.vas-stroy.ru/api/contact-inquiries";
 
 const DEFAULT_LABEL: Record<ContactFormVariant, string> = {
   booking: "Оставить заявку",

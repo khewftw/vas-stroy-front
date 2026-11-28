@@ -2,14 +2,31 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Lineicons } from "@lineiconshq/react-lineicons";
 import { ArrowAngularTopRightOutlined } from "@lineiconshq/free-icons";
 import { NEWS as ITEMS } from "../data/news";
 import CasesGrid from "./CasesGrid";
+import { useHomeContent } from "./HomeContentProvider";
 
 export default function News() {
+  const { news: apiNews } = useHomeContent();
   const gridRef = useRef<HTMLDivElement>(null);
+  const items = useMemo(() => apiNews?.length
+    ? apiNews.map((item) => ({
+        tag: "Новости",
+        date: item.publishedAt
+          ? new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long" }).format(new Date(item.publishedAt))
+          : "",
+        datetime: item.publishedAt ?? item.slug,
+        slug: item.slug,
+        title: item.title,
+        text: item.text,
+        src: item.image ?? "/new/images/hero.jpg",
+        alt: item.alt,
+        linked: ITEMS.some((localItem) => localItem.slug === item.slug),
+      }))
+    : ITEMS.map((item) => ({ ...item, title: item.title.join(" "), linked: true })), [apiNews]);
 
   useEffect(() => {
     const grid = gridRef.current;
@@ -40,7 +57,7 @@ export default function News() {
     }, { threshold: 0.15 });
     observer.observe(grid);
     return () => observer.disconnect();
-  }, []);
+  }, [items]);
 
   return (
     <section className="news" id="news" aria-labelledby="news-title">
@@ -53,8 +70,9 @@ export default function News() {
         </div>
         <CasesGrid>
           <div className="news-grid" ref={gridRef}>
-            {ITEMS.map((item) => (
-              <Link key={item.datetime} className="news-item news-card" href={`/news/${item.slug}`}>
+            {items.map((item) => {
+              const card = (
+                <>
                 <figure className="news-shot">
                   <Image src={item.src} alt={item.alt} fill sizes="(max-width: 900px) 100vw, 33vw" />
                   <span className="news-go" aria-hidden="true">
@@ -66,12 +84,19 @@ export default function News() {
                     <span className="news-tag">{item.tag}</span>
                     <time dateTime={item.datetime}>{item.date}</time>
                   </div>
-                  <h3 className="news-item-title">{item.title.join(" ")}</h3>
+                  <h3 className="news-item-title">{item.title}</h3>
                   <p className="news-item-text">{item.text}</p>
                 </div>
-                <span className="case-hint" aria-hidden="true">Подробнее</span>
-              </Link>
-            ))}
+                {item.linked ? <span className="case-hint" aria-hidden="true">Подробнее</span> : null}
+                </>
+              );
+
+              return item.linked ? (
+                <Link key={item.datetime} className="news-item news-card" href={`/news/${item.slug}`}>{card}</Link>
+              ) : (
+                <article key={item.datetime} className="news-item news-card is-static">{card}</article>
+              );
+            })}
           </div>
         </CasesGrid>
       </div>

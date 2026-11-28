@@ -78,7 +78,7 @@ export default function CircleVideo() {
             setOpen(true);
           }}
         >
-          {scrolled ? <video src="/main-circle-lite.webm" autoPlay muted loop playsInline preload="auto" aria-hidden="true" /> : null}
+          {scrolled ? <video src="/main-circle-preview.webm" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" /> : null}
           <span className="cv-muted" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" />

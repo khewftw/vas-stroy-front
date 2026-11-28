@@ -1,10 +1,15 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { CASES, hasPage } from "../data/cases";
 import BookButton from "./BookButton";
 import CasesGrid from "./CasesGrid";
+import { useHomeContent } from "./HomeContentProvider";
 
 export default function Cases() {
+  const { projects: apiProjects } = useHomeContent();
+  const projects = apiProjects?.length ? apiProjects : CASES;
   return (
     <section className="cases" id="cases" aria-labelledby="cases-title">
       <div className="shell">
@@ -18,7 +23,7 @@ export default function Cases() {
         </div>
 
         <CasesGrid className="cases-grid" data-reveal="wave" data-reveal-stagger>
-          {CASES.map((item) => {
+          {projects.map((item) => {
             const linked = hasPage(item);
             const content = (
               <>

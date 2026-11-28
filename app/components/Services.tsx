@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import BookButton from "./BookButton";
+import { useHomeContent } from "./HomeContentProvider";
 
 // TODO: have the client confirm the final list of services
 const SERVICES = [
@@ -198,6 +199,8 @@ const SERVICES = [
 ] as const;
 
 export default function Services() {
+  const { services: apiServices } = useHomeContent();
+  const services = apiServices?.length ? apiServices : SERVICES;
   const base = useId();
   const [open, setOpen] = useState<string | null>(SERVICES[0].id);
   const sectionRef = useRef<HTMLElement>(null);
@@ -229,7 +232,7 @@ export default function Services() {
           </p>
         </div>
         <ul className="svc-list">
-          {SERVICES.map((s, i) => {
+          {services.map((s, i) => {
             const isOpen = open === s.id;
             return (
               <li key={s.id} className={`svc${isOpen ? " is-open" : ""}`}>

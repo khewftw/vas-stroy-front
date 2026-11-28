@@ -10,6 +10,7 @@ export type CaseItem = {
   year: number;
   image: string;
   gallery: readonly string[];
+  showDetailPage?: boolean;
 };
 
 export const CASES: readonly CaseItem[] = [
@@ -22,7 +23,7 @@ export const CASES: readonly CaseItem[] = [
     scope: "Отделка и инженерные системы",
     term: "3 месяца",
     year: 2025,
-    image: "/objects/zilant/cover.png",
+    image: "/objects/zilant/cover-optimized.webp",
     gallery: [],
   },
   {
@@ -34,7 +35,7 @@ export const CASES: readonly CaseItem[] = [
     scope: "Отделка торгового зала",
     term: "2 месяца",
     year: 2025,
-    image: "/objects/sunlight/cover.png",
+    image: "/objects/sunlight/cover-optimized.webp",
     gallery: [],
   },
   {
@@ -64,5 +65,5 @@ export const CASES: readonly CaseItem[] = [
 ];
 
 // every case has its own storytelling page (app/data/articles.ts)
-export const hasPage = (item: CaseItem) => Boolean(item.slug);
+export const hasPage = (item: CaseItem) => item.showDetailPage ?? Boolean(item.slug);
 export const caseBySlug = (slug: string) => CASES.find((item) => item.slug === slug);

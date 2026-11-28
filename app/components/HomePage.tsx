@@ -30,7 +30,7 @@ export default function HomePage() {
       <HeroParallax />
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
-          <Image className="hero-image" src="/objects/sunlight/cover.png" alt="" fill sizes="100vw" priority />
+          <Image className="hero-image" src="/objects/sunlight/cover-optimized.webp" alt="" fill sizes="100vw" priority />
           <div className="hero-shade" />
           <div className="hero-center">
             <h1 id="hero-title">Строим коммерческие и государственные объекты</h1>

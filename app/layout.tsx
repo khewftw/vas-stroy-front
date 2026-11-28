@@ -6,6 +6,7 @@ import CircleVideo from "./components/CircleVideo";
 import FloatingCta from "./components/FloatingCta";
 import ScrollReset from "./components/ScrollReset";
 import SiteHeader from "./components/SiteHeader";
+import { HomeContentProvider } from "./components/HomeContentProvider";
 import "./globals.css";
 
 const basisGrotesque = localFont({
@@ -41,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main">Перейти к содержанию</a>
         <ScrollReset />
         <SiteHeader />
-        {children}
+        <HomeContentProvider>{children}</HomeContentProvider>
         <BookingModal />
         <FloatingCta />
         <CircleVideo />
