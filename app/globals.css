@@ -590,6 +590,9 @@ html, body { background: #fff; }
 .services .section-head h2 { color: #fff; }
 .services .section-lead { color: rgba(255, 255, 255, .78); }
 .svc-list { margin: 0; padding: 0; list-style: none; }
+.svc-group-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(240px, 460px); align-items: end; gap: clamp(24px, 5vw, 72px); margin: clamp(64px, 8vw, 128px) 0 clamp(36px, 4vw, 64px); }
+.svc-group-head h3 { margin: 0; max-width: 18ch; font-size: clamp(30px, 3.6vw, 60px); font-weight: 500; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.svc-group-head p { margin: 0; font-size: clamp(16px, 1.4vw, 22px); line-height: 1.45; color: rgba(255, 255, 255, .78); text-wrap: balance; }
 .svc { border-top: 1px solid rgba(255, 255, 255, .3); }
 .svc:last-child { border-bottom: 1px solid rgba(255, 255, 255, .3); }
 .svc h3 { margin: 0; font-size: inherit; font-weight: inherit; }
@@ -611,6 +614,7 @@ html, body { background: #fff; }
 .svc-panel ul li::before { content: ""; position: absolute; left: 2px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: rgba(255, 255, 255, .7); }
 @media (max-width: 900px) {
   .services { --svc-offset: clamp(40px, 11vw, 64px); }
+  .svc-group-head { grid-template-columns: 1fr; align-items: start; }
   .svc-panel > div { padding-right: 0; }
   .svc-panel ul { grid-template-columns: 1fr; }
 }

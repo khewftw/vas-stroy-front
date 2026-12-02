@@ -33,8 +33,8 @@ export default function HomePage() {
           <Image className="hero-image" src="/objects/sunlight/cover-optimized.webp" alt="" fill sizes="100vw" priority />
           <div className="hero-shade" />
           <div className="hero-center">
-            <h1 id="hero-title">Строим коммерческие и государственные объекты</h1>
-            <p className="hero-sub">Генподряд, монолит, фасады и инженерные сети. Работаем с бизнесом и госзаказчиками по 44-ФЗ и 223-ФЗ.</p>
+            <h1 id="hero-title">Ремонт, реставрация и строительство общественных и коммерческих пространств</h1>
+            <p className="hero-sub">Капитальный ремонт офисов, магазинов, школ и производств для бизнеса и госзаказчиков. Дополнительно возводим жилые, коммерческие и административные здания. Работаем по 44-ФЗ и 223-ФЗ.</p>
             <div className="hero-actions">
               <BookButton className="hero-book" offer="quote">
                 <span>Получить коммерческое предложение</span>
