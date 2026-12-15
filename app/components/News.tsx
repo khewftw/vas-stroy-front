@@ -13,7 +13,13 @@ export default function News() {
   const { news: apiNews } = useHomeContent();
   const gridRef = useRef<HTMLDivElement>(null);
   const items = useMemo(() => apiNews?.length
-    ? apiNews.map((item) => ({
+    ? apiNews.map((item) => {
+        const publishedDate = item.publishedAt?.slice(0, 10);
+        const localItem = ITEMS.find((candidate) =>
+          candidate.datetime === publishedDate || candidate.title.join(" ") === item.title,
+        );
+
+        return {
         tag: "Новости",
         date: item.publishedAt
           ? new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long" }).format(new Date(item.publishedAt))
@@ -24,9 +30,10 @@ export default function News() {
         text: item.text,
         src: item.image ?? "/new/images/hero.jpg",
         alt: item.alt,
-        linked: ITEMS.some((localItem) => localItem.slug === item.slug),
-      }))
-    : ITEMS.map((item) => ({ ...item, title: item.title.join(" "), linked: true })), [apiNews]);
+        routeSlug: localItem?.slug,
+      };
+    })
+    : ITEMS.map((item) => ({ ...item, title: item.title.join(" "), routeSlug: item.slug })), [apiNews]);
 
   useEffect(() => {
     const grid = gridRef.current;
@@ -87,12 +94,12 @@ export default function News() {
                   <h3 className="news-item-title">{item.title}</h3>
                   <p className="news-item-text">{item.text}</p>
                 </div>
-                {item.linked ? <span className="case-hint" aria-hidden="true">Подробнее</span> : null}
+                {item.routeSlug ? <span className="case-hint" aria-hidden="true">Подробнее</span> : null}
                 </>
               );
 
-              return item.linked ? (
-                <Link key={item.datetime} className="news-item news-card" href={`/news/${item.slug}`}>{card}</Link>
+              return item.routeSlug ? (
+                <Link key={item.datetime} className="news-item news-card" href={`/news/${item.routeSlug}`}>{card}</Link>
               ) : (
                 <article key={item.datetime} className="news-item news-card is-static">{card}</article>
               );

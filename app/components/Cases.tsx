@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { CASES, hasPage } from "../data/cases";
+import { CASES } from "../data/cases";
 import BookButton from "./BookButton";
 import CasesGrid from "./CasesGrid";
 import { useHomeContent } from "./HomeContentProvider";
@@ -24,7 +24,9 @@ export default function Cases() {
 
         <CasesGrid className="cases-grid" data-reveal="wave" data-reveal-stagger>
           {projects.map((item) => {
-            const linked = hasPage(item);
+            const routeSlug = CASES.find((localItem) =>
+              localItem.slug === item.slug || localItem.title === item.title,
+            )?.slug;
             const content = (
               <>
                 <Image src={item.image} alt={item.title} fill sizes="(max-width: 900px) 100vw, 60vw" />
@@ -35,12 +37,12 @@ export default function Cases() {
                   <span className="case-meta">
                     {[item.kind, item.area ? `${item.area.toLocaleString("ru-RU")} м²` : null, item.term].filter(Boolean).join(" · ")}
                   </span>
-                  {linked ? <span className="case-more">Подробнее об объекте →</span> : null}
+                  {routeSlug ? <span className="case-more">Подробнее об объекте →</span> : null}
                 </span>
               </>
             );
-            return linked ? (
-              <Link key={item.slug} href={`/cases/${item.slug}`} className="case-card">
+            return routeSlug ? (
+              <Link key={item.slug} href={`/cases/${routeSlug}`} className="case-card">
                 {content}
               </Link>
             ) : (
